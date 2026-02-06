@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Evidence Dashboard</title>
+<style>
+img{width:150px;margin:6px;border:2px solid black}
+</style>
+</head>
+<body>
+<h2>Live Evidence</h2>
+<div id="box"></div>
+<script>
+function load(){
+ fetch("evidence_list.txt").then(r=>r.text()).then(t=>{
+  box.innerHTML="";
+  t.split("\n").forEach(i=>{
+   if(i.trim()){
+    let im=document.createElement("img");
+    im.src=i;
+    box.appendChild(im);
+   }
+  })
+ })
+}
+setInterval(load,3000); load();
+</script>
+</body>
+</html>
